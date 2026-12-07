@@ -1,0 +1,7 @@
+Command: .\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --basetemp=reports\final-pytest-run
+Result: 45 passed, 1 warning, in 12.17s
+Warning: Starlette reports that httpx with starlette.testclient is deprecated; it did not fail tests.
+
+The temporary test directory is kept inside the workspace because the default Windows temp location is inaccessible to this runner.
+
+Coverage includes agent token lifecycle, dashboard authentication and roles, API request controls, policy validation, broker decisions, prompt injection, optional Ollama prompt handling, step-up approval/revalidation, audit tampering/checkpoints, MCP requests, evaluation API, and dashboard setup.

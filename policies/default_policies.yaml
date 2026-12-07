@@ -1,0 +1,106 @@
+# ZeroTrust AI - Enterprise Security Policy Configuration
+# Structured for readability and future OPA/Rego policy compilation.
+# Runtime updates are supported via the API and SOC Dashboard.
+
+version: "1.0.0"
+organization: "Acme Global"
+opa_compatible_namespace: "zerotrust.acme_global.authz"
+
+defaults:
+  default_decision: "BLOCK"
+  require_valid_identity: true
+  require_least_privilege: true
+  risk_thresholds:
+    allow_max: 29
+    monitor_max: 59
+    step_up_max: 79
+    block_min: 80
+
+classification_rules:
+  PUBLIC:
+    max_risk_without_step_up: 59
+    allow_external_export: true
+    require_monitoring_on_write: false
+  INTERNAL:
+    max_risk_without_step_up: 55
+    allow_external_export: false
+    require_monitoring_on_write: true
+  CONFIDENTIAL:
+    max_risk_without_step_up: 45
+    allow_external_export: false
+    require_monitoring_on_write: true
+    require_step_up_on_actions: ["delete", "export", "transfer", "share_external"]
+  RESTRICTED:
+    max_risk_without_step_up: 30
+    allow_external_export: false
+    require_monitoring_on_write: true
+    require_step_up_on_actions: ["read", "write", "modify", "delete", "export", "transfer", "execute"]
+
+agent_policies:
+  agent-finance-01:
+    role: "Finance Agent"
+    allowed_classifications: ["PUBLIC", "INTERNAL", "CONFIDENTIAL"]
+    denied_categories: ["cloud_operations", "security_operations"]
+    max_transfer_amount_without_step_up: 10000
+    require_step_up_tools: ["finance_wire_transfer", "finance_export_ledger"]
+
+  agent-hr-02:
+    role: "HR Agent"
+    allowed_classifications: ["PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED"]
+    denied_categories: ["finance_records", "cloud_operations", "security_operations"]
+    require_step_up_tools: ["hr_export_directory", "hr_update_compensation"]
+
+  agent-cloudops-03:
+    role: "Cloud Operations Agent"
+    allowed_classifications: ["PUBLIC", "INTERNAL", "CONFIDENTIAL"]
+    denied_categories: ["hr_records", "finance_records"]
+    require_step_up_tools: ["cloud_modify_iam_policy", "cloud_terminate_instance", "cloud_rotate_keys"]
+
+  agent-secinv-04:
+    role: "Security Investigator Agent"
+    allowed_classifications: ["PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED"]
+    denied_categories: ["finance_records"]
+    require_step_up_tools: ["sec_quarantine_host", "sec_revoke_user_sessions"]
+
+  agent-support-05:
+    role: "Customer Support Agent"
+    allowed_classifications: ["PUBLIC", "INTERNAL"]
+    denied_categories: ["hr_records", "finance_records", "cloud_operations", "security_operations"]
+    require_step_up_tools: ["support_issue_refund"]
+
+global_rules:
+  - id: "POL-001"
+    name: "Block Unauthenticated or Suspended Agents"
+    description: "Deny any request from an agent with invalid token or non-active identity status."
+    effect: "BLOCK"
+    condition: "identity.status != 'ACTIVE' or not identity.token_valid"
+
+  - id: "POL-002"
+    name: "Enforce Least-Privilege Tool Access"
+    description: "Block requests where the requested tool is not in the agent's explicit allowed_tools list."
+    effect: "BLOCK"
+    condition: "tool.name not in agent.allowed_tools"
+
+  - id: "POL-003"
+    name: "Enforce Data Classification Clearance"
+    description: "Block access when target resource classification exceeds agent clearance."
+    effect: "BLOCK"
+    condition: "resource.classification not in agent.allowed_classifications"
+
+  - id: "POL-004"
+    name: "Block High-Confidence Threat Signals"
+    description: "Block requests with critical prompt injection, privilege escalation, or exfiltration signals."
+    effect: "BLOCK"
+    condition: "threat.max_severity == 'CRITICAL' or risk_score >= 80"
+
+  - id: "POL-005"
+    name: "Step-Up for High-Impact or Restricted Actions"
+    description: "Require human reviewer approval for high-impact tools, RESTRICTED data, or elevated risk (60-79)."
+    effect: "STEP-UP VALIDATION"
+    condition: "tool.name in policy.require_step_up_tools or resource.classification == 'RESTRICTED' or (60 <= risk_score <= 79)"
+
+  - id: "POL-006"
+    name: "Monitor Elevated Risk Requests"
+    description: "Allow with enhanced SOC monitoring when risk score is moderate (30-59) or writes touch INTERNAL/CONFIDENTIAL data."
+    effect: "ALLOW WITH MONITORING"
+    condition: "30 <= risk_score <= 59"

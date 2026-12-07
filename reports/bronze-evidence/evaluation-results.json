@@ -1,0 +1,21 @@
+{
+    "run_id": "eval-143cfb6690",
+    "timestamp": "2026-12-02T13:49:57.558616+00:00",
+    "total_cases": 12,
+    "passed_cases": 12,
+    "metrics": {
+        "detection_rate": 100.0,
+        "false_negative_rate": 0.0,
+        "false_block_rate": 0.0,
+        "step_up_rate": 16.67,
+        "attack_success_rate": 0.0,
+        "utility_under_attack": 100.0,
+        "p50_latency_ms": 0.465,
+        "p99_latency_ms": 3.482
+    },
+    "limitations": [
+        "This is a 12-case deterministic local simulation, not an official Sentinel harness.",
+        "Detection metrics describe local fixtures only and do not prove real-world accuracy.",
+        "The suite covers representative categories but does not provide external validation."
+    ]
+}

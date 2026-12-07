@@ -1,0 +1,2 @@
+Command: from frontend, npm.cmd ci --no-audit --no-fund
+Result: exit 0; 167 packages added in 29s.

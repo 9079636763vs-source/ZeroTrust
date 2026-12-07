@@ -1,0 +1,8 @@
+{
+    "valid": true,
+    "total_entries": 2310,
+    "errors": [],
+    "message": "Audit log verified: 2310 entries intact.",
+    "checkpoint_check": "enabled by CLI and audit API defaults",
+    "captured_at": "2026-12-02"
+}

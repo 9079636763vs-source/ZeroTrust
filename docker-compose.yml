@@ -1,0 +1,59 @@
+services:
+  broker-backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: zerotrust-broker-backend
+    env_file:
+      - .env
+    environment:
+      - ZT_ENVIRONMENT=production
+      - ZT_OLLAMA_ENABLED=false
+      - ZT_ADAPTIVE_TRUST_ENABLED=true
+      - ZT_CORS_ORIGINS=${ZT_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+    volumes:
+      - ./data:/app/data
+      - ./policies:/app/policies
+    networks:
+      - broker_isolated
+    # CPU-only & restricted network operation
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).read()" ]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  soc-frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    container_name: zerotrust-soc-frontend
+    ports:
+      - "${SOC_PORT:-3000}:80"
+    depends_on:
+      broker-backend:
+        condition: service_healthy
+    networks:
+      - broker_isolated
+      - frontend_public
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/" ]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+networks:
+  broker_isolated:
+    driver: bridge
+    internal: true
+  frontend_public:
+    driver: bridge

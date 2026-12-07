@@ -1,0 +1,12 @@
+Result: Full integration/regression suite passed (45 passed).
+
+Verified coverage includes:
+- unauthenticated access to protected admin routes
+- dashboard login, role enforcement, logout revocation, expiry, and login rate limiting
+- invalid, suspended, revoked, and rotated agent credentials
+- oversized request rejection and security response headers
+- unauthorized tool/data access and broker enforcement
+- policy update validation and MCP authorization/error handling
+- step-up approval revalidation, replay rejection, changed request rejection, and concurrent single execution
+
+This is the repository's automated coverage, not an exhaustive independent test of every possible endpoint/role combination.

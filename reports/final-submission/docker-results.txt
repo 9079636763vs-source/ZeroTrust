@@ -1,0 +1,4 @@
+Docker build/startup status: NOT VERIFIED.
+Reason: Docker CLI is unavailable in this environment.
+No image build, Compose startup, container health, or shutdown result is claimed.
+Command to run where Docker is installed: docker compose up --build

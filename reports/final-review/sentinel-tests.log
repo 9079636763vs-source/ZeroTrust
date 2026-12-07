@@ -1,0 +1,3 @@
+﻿Command: from sentinel-sandbox, .\.venv\Scripts\python.exe -m pytest -q --basetemp=..\reports\final-review\sentinel-test-tmp -p no:cacheprovider
+Result: 528 passed, 3 PytestRemovedIn10Warning deprecation warnings, in 365.33s.
+Warnings are from three existing tests that pass itertools.product iterators to pytest.parametrize.

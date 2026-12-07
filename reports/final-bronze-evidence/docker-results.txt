@@ -1,0 +1,3 @@
+Docker validation: NOT VERIFIED.
+Reason: Docker CLI is not installed/available in this environment.
+No Docker build, compose startup, container health, or shutdown result is claimed.

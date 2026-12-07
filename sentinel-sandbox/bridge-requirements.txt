@@ -1,0 +1,3 @@
+# Dependencies the dashboard broker imports when running the Sentinel bridge.
+fastapi>=0.115,<1.0
+pydantic-settings>=2.6,<3.0

@@ -1,0 +1,7 @@
+{
+  "valid": true,
+  "entries": 2387,
+  "verification": "PASS",
+  "method": "Read-only cli/verify_audit.py against the existing audit log",
+  "existing_data_modified": false
+}

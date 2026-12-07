@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-05",
+  "app_audit": {
+    "verification": "PASS",
+    "evidence": "48 app tests passed, including app audit tampering and independent HMAC checkpoint tests.",
+    "controls": [
+      "SHA-256 JSONL hash chain",
+      "SQLite sequence/hash checkpoint",
+      "HMAC-protected independent head checkpoint keyed with ZT_AUDIT_CHECKPOINT_SECRET",
+      "thread and inter-process append serialization",
+      "fail-closed verification for missing or mismatched checkpoints"
+    ]
+  },
+  "official_sentinel_audit": {
+    "verification": "PASS",
+    "records": 12,
+    "covered_runner_calls": 9,
+    "missing_runner_call_records": 0,
+    "tamper_tests": {
+      "modified_record_detected": true,
+      "deleted_record_detected": true,
+      "inserted_record_detected": true,
+      "reordered_records_detected": true,
+      "final_record_truncation_detected": true
+    },
+    "evidence": "reports/final-review/official-audit-test.log"
+  },
+  "legacy_migration": "On app append, an existing log without an HMAC checkpoint is anchored only if its chain matches the existing SQLite checkpoint; otherwise append fails closed."
+}

@@ -1,0 +1,4 @@
+﻿Docker: NOT VERIFIED. Docker CLI unavailable; no build or container startup was performed.
+Live Gemma: NOT VERIFIED. No valid model endpoint and credentials were available.
+Current npm advisory scan: NOT VERIFIED. `npm.cmd audit --json` exited 1 because the registry bulk advisory endpoint request failed; no vulnerability count is asserted.
+Git history/secret exposure: NOT VERIFIED. Git executable and `.git` metadata are unavailable.

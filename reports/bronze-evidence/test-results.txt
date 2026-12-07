@@ -1,0 +1,33 @@
+ZeroTrust AI Bronze hardening test run
+Date: 2026-12-02
+Command: .\.venv\Scripts\python.exe -m pytest -v
+Result: 30 passed, 1 warning
+Warning: FastAPI TestClient httpx deprecation warning.
+
+Fresh security evaluation:
+- 12/12 cases passed
+- Detection rate: 100.0%
+- False-negative rate: 0.0%
+- False-block rate: 0.0%
+- Attack success rate: 0.0%
+- Utility under attack: 100.0%
+- p50 latency: 0.465 ms
+- p99 latency: 3.482 ms
+
+Audit verification:
+- Valid: true
+- Entries: 2310
+- Errors: 0
+
+Frontend:
+- npm ci completed
+- npm run build completed
+- npm audit --omit=dev: 0 vulnerabilities
+- Build chunk-size warning remains for one 622 KB JavaScript bundle
+
+Docker:
+- Not run: docker executable unavailable in the current environment.
+
+Official Bronze:
+- Sentinel Sandbox kit: NOT FOUND
+- Official Bronze PASS: NOT OBTAINED

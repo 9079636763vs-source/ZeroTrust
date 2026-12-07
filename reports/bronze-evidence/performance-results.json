@@ -1,0 +1,58 @@
+{
+    "benchmark_command": ".\\.venv\\Scripts\\python.exe scripts\\benchmark_broker.py",
+    "tool": "support_search_kb",
+    "environment": "local Windows, SQLite-backed prototype, simulated tool",
+    "results": [
+        {
+            "concurrency": 1,
+            "requests": 100,
+            "average_latency_ms": 33.731,
+            "median_latency_ms": 29.304,
+            "p95_latency_ms": 59.178,
+            "p99_latency_ms": 65.22,
+            "requests_per_second": 29.59,
+            "error_rate": 0.0
+        },
+        {
+            "concurrency": 10,
+            "requests": 500,
+            "average_latency_ms": 272.064,
+            "median_latency_ms": 271.29,
+            "p95_latency_ms": 321.396,
+            "p99_latency_ms": 370.869,
+            "requests_per_second": 36.25,
+            "error_rate": 0.0
+        },
+        {
+            "concurrency": 25,
+            "requests": 500,
+            "average_latency_ms": 784.01,
+            "median_latency_ms": 753.689,
+            "p95_latency_ms": 979.723,
+            "p99_latency_ms": 1026.389,
+            "requests_per_second": 31.05,
+            "error_rate": 0.0
+        },
+        {
+            "concurrency": 50,
+            "requests": 500,
+            "average_latency_ms": 1455.866,
+            "median_latency_ms": 1387.3,
+            "p95_latency_ms": 2016.952,
+            "p99_latency_ms": 2914.174,
+            "requests_per_second": 32.04,
+            "error_rate": 0.0
+        },
+        {
+            "concurrency": 100,
+            "requests": 500,
+            "average_latency_ms": 3288.859,
+            "median_latency_ms": 3150.641,
+            "p95_latency_ms": 4413.701,
+            "p99_latency_ms": 5346.892,
+            "requests_per_second": 26.95,
+            "error_rate": 0.0
+        }
+    ],
+    "interpretation": "Measured local prototype values. No production scalability claim is made. SQLite/audit persistence and synchronous execution are suspected bottlenecks at higher concurrency."
+}

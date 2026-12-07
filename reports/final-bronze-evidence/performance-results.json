@@ -1,0 +1,25 @@
+{
+  "tool": "support_search_kb",
+  "method": "Existing scripts/benchmark_broker.py; benchmark runs used a disposable SQLite database and audit log.",
+  "error_rate": 0.0,
+  "comparison_note": "The before and after runs used the same script and request counts in this turn. The earlier project-reported 100-concurrency result (p99 5346 ms, 26.95 requests/second) was not reproduced under demonstrably identical conditions and is listed only as historical context in the final report.",
+  "historical_project_reported_100_concurrency": {
+    "p99_latency_ms": 5346,
+    "requests_per_second": 26.95,
+    "conditions_reproduced": false
+  },
+  "before_changes_this_turn": [
+    {"concurrency": 1, "requests": 100, "average_latency_ms": 54.525, "median_latency_ms": 51.235, "p95_latency_ms": 80.201, "p99_latency_ms": 119.888, "requests_per_second": 18.31, "error_rate": 0.0},
+    {"concurrency": 10, "requests": 500, "average_latency_ms": 447.306, "median_latency_ms": 356.365, "p95_latency_ms": 674.493, "p99_latency_ms": 2500.401, "requests_per_second": 21.87, "error_rate": 0.0},
+    {"concurrency": 25, "requests": 500, "average_latency_ms": 2021.135, "median_latency_ms": 2313.542, "p95_latency_ms": 3032.74, "p99_latency_ms": 3333.471, "requests_per_second": 11.84, "error_rate": 0.0},
+    {"concurrency": 50, "requests": 500, "average_latency_ms": 2073.171, "median_latency_ms": 1913.948, "p95_latency_ms": 3269.178, "p99_latency_ms": 4692.034, "requests_per_second": 22.57, "error_rate": 0.0},
+    {"concurrency": 100, "requests": 500, "average_latency_ms": 9457.115, "median_latency_ms": 9571.281, "p95_latency_ms": 16652.975, "p99_latency_ms": 17141.522, "requests_per_second": 10.05, "error_rate": 0.0}
+  ],
+  "after_changes_this_turn": [
+    {"concurrency": 1, "requests": 100, "average_latency_ms": 86.815, "median_latency_ms": 83.57, "p95_latency_ms": 118.394, "p99_latency_ms": 148.206, "requests_per_second": 11.49, "error_rate": 0.0},
+    {"concurrency": 10, "requests": 500, "average_latency_ms": 592.1, "median_latency_ms": 567.2, "p95_latency_ms": 830.256, "p99_latency_ms": 1056.869, "requests_per_second": 16.78, "error_rate": 0.0},
+    {"concurrency": 25, "requests": 500, "average_latency_ms": 1351.208, "median_latency_ms": 1367.677, "p95_latency_ms": 1561.059, "p99_latency_ms": 1880.058, "requests_per_second": 18.2, "error_rate": 0.0},
+    {"concurrency": 50, "requests": 500, "average_latency_ms": 2640.804, "median_latency_ms": 2625.715, "p95_latency_ms": 3436.49, "p99_latency_ms": 4144.542, "requests_per_second": 18.19, "error_rate": 0.0},
+    {"concurrency": 100, "requests": 500, "average_latency_ms": 5170.915, "median_latency_ms": 5308.344, "p95_latency_ms": 6405.47, "p99_latency_ms": 6968.765, "requests_per_second": 17.93, "error_rate": 0.0}
+  ]
+}

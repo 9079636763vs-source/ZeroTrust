@@ -1,0 +1,3 @@
+﻿Command: .\.venv\Scripts\python.exe -m pytest -q --basetemp=.pytest-tmp-final-check -p no:cacheprovider
+Result: 48 passed, 1 Starlette/httpx deprecation warning, in 9.83s.
+The final suite includes app authentication and API security, broker decisions, threat detection, MCP routing, all registered mock tools, step-up request binding and revalidation, expiry, replay denial and concurrent one-time execution, plus audit tampering and independent checkpoint verification.

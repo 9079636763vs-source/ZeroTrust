@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv312/
+venv/
+sentinel-sandbox/.venv/
+sentinel-sandbox/.sentinel/
+sentinel-sandbox/runs/
+.pytest_cache/
+.pytest-tmp*/
+reports/**/pytest-*/
+reports/**/sentinel-test-tmp/
+reports/**/catalog-test-tmp/
+reports/**/benchmark*.sqlite*
+reports/**/benchmark*-audit.jsonl*
+reports/**/benchmark*.lock
+reports/**/sentinel-pytest-tmp/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local runtime data
+data/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.checkpoint
+*.checkpoint.tmp-*
+*.jsonl.lock
+
+# Submission cleanup: retain curated evidence, exclude local test dumps and backups
+reports/_pytest*/
+reports/pre-hardening-source.zip
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.venv-broken/
+

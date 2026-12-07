@@ -1,0 +1,5 @@
+Step-up and approval coverage is included in the full Python suite.
+
+Verified cases include approval with revalidation, rejection and replay denial, expiry, agent token rotation, new critical threat during review, changed request content, suspended agent, and concurrent approval requests executing at most once.
+
+Result: all covered cases passed as part of the 45-test suite.

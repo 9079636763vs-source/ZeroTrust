@@ -1,0 +1,25 @@
+{
+  "benchmark": "scripts/benchmark_broker.py",
+  "tool": "support_search_kb",
+  "date": "2026-12-05",
+  "configuration": {
+    "isolated_sqlite_database": true,
+    "isolated_audit_log": true,
+    "fresh_throwaway_dashboard_secret": true,
+    "fresh_throwaway_audit_checkpoint_secret": true,
+    "requests_total": 2100,
+    "execution_error_rate": 0.0
+  },
+  "results": [
+    {"concurrency": 1, "requests": 100, "average_latency_ms": 51.592, "median_latency_ms": 50.228, "p95_latency_ms": 69.18, "p99_latency_ms": 77.813, "requests_per_second": 19.36, "error_rate": 0.0},
+    {"concurrency": 10, "requests": 500, "average_latency_ms": 368.682, "median_latency_ms": 367.481, "p95_latency_ms": 451.295, "p99_latency_ms": 499.616, "requests_per_second": 26.86, "error_rate": 0.0},
+    {"concurrency": 25, "requests": 500, "average_latency_ms": 916.971, "median_latency_ms": 908.296, "p95_latency_ms": 1008.804, "p99_latency_ms": 1349.315, "requests_per_second": 26.62, "error_rate": 0.0},
+    {"concurrency": 50, "requests": 500, "average_latency_ms": 1835.342, "median_latency_ms": 1835.759, "p95_latency_ms": 2065.085, "p99_latency_ms": 3324.699, "requests_per_second": 25.85, "error_rate": 0.0},
+    {"concurrency": 100, "requests": 500, "average_latency_ms": 3854.49, "median_latency_ms": 3884.252, "p95_latency_ms": 4721.393, "p99_latency_ms": 5740.403, "requests_per_second": 23.45, "error_rate": 0.0}
+  ],
+  "limitations": [
+    "Local Windows development environment; not a production-scale load test.",
+    "SQLite and synchronous audit persistence cause multi-second request latency under high concurrency.",
+    "This broker microbenchmark does not include HTTP server, frontend, network, Docker, or live-model latency."
+  ]
+}

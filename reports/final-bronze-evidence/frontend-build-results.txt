@@ -1,0 +1,5 @@
+Command: npm.cmd run build
+Result: PASS (Vite 5.4.21; 2,179 modules transformed)
+Output: production assets generated successfully.
+Advisory: JavaScript bundle is 622.79 kB minified (172.06 kB gzip), above Vite's 500 kB advisory threshold.
+Browser-level testing and a clean npm ci installation were not performed.
